@@ -4,14 +4,21 @@ package com.inlinedebugger;
 import java.lang.instrument.ClassFileTransformer;
 import java.security.ProtectionDomain;
 import org.objectweb.asm.*;
+import org.objectweb.asm.tree.*;
+import org.objectweb.asm.tree.analysis.*;
 
 public class ExecutionTransformer
         implements ClassFileTransformer {
 
     private final String targetClass;
 
+    private static final String RECORDER =
+            "com/inlinedebugger/ExecutionRecorder";
+
     public ExecutionTransformer(String targetClass) {
-        this.targetClass = targetClass == null || targetClass.isBlank()
+
+        this.targetClass =
+                targetClass == null || targetClass.isBlank()
                 ? "Main"
                 : targetClass.replace('.', '/');
     }
@@ -28,54 +35,206 @@ public class ExecutionTransformer
             return null;
         }
 
-        ClassReader reader = new ClassReader(classfileBuffer);
+        try {
 
-        ClassWriter writer = new ClassWriter(
-                reader,
-                ClassWriter.COMPUTE_FRAMES | ClassWriter.COMPUTE_MAXS);
+            ClassReader reader =
+                    new ClassReader(classfileBuffer);
 
-        ClassVisitor visitor = new ClassVisitor(
-                Opcodes.ASM9, writer) {
+            ClassNode node = new ClassNode();
 
-            @Override
-            public MethodVisitor visitMethod(
-                    int access,
-                    String name,
-                    String descriptor,
-                    String signature,
-                    String[] exceptions) {
+            reader.accept(node, ClassReader.SKIP_FRAMES);
 
-                MethodVisitor mv = super.visitMethod(
-                        access, name, descriptor,
-                        signature, exceptions);
+            for (MethodNode method : node.methods) {
 
-                return new MethodVisitor(Opcodes.ASM9, mv) {
+                if (method.name.equals("<init>")
+                        || method.name.equals("<clinit>")
+                        || method.instructions.size() == 0) {
+                    continue;
+                }
 
-                    @Override
-                    public void visitLineNumber(
-                            int line, Label start) {
-
-                        super.visitLineNumber(line, start);
-
-                        mv.visitLdcInsn(
-                                className.replace('/', '.'));
-
-                        mv.visitLdcInsn(name);
-                        mv.visitLdcInsn(line);
-
-                        mv.visitMethodInsn(
-                                Opcodes.INVOKESTATIC,
-                                "com/inlinedebugger/ExecutionRecorder",
-                                "record",
-                                "(Ljava/lang/String;Ljava/lang/String;I)V",
-                                false);
-                    }
-                };
+                instrumentMethod(node.name, method);
             }
+
+            ClassWriter writer = new ClassWriter(
+                    ClassWriter.COMPUTE_FRAMES
+                    | ClassWriter.COMPUTE_MAXS
+            );
+
+            node.accept(writer);
+
+            return writer.toByteArray();
+
+        } catch (Exception e) {
+
+            System.err.println(
+                    "[InlineDebugger] Transformation failed: "
+                    + e
+            );
+
+            return null;
+        }
+    }
+
+    private void instrumentMethod(
+            String owner,
+            MethodNode method) throws AnalyzerException {
+
+        Analyzer<BasicValue> analyzer =
+                new Analyzer<>(new BasicInterpreter());
+
+        Frame<BasicValue>[] frames =
+                analyzer.analyze(owner, method);
+
+        AbstractInsnNode[] instructions =
+                method.instructions.toArray();
+
+        java.util.Map<AbstractInsnNode, Integer> positions =
+                new java.util.IdentityHashMap<>();
+
+        for (int i = 0; i < instructions.length; i++) {
+            positions.put(instructions[i], i);
+        }
+
+        for (int i = 0; i < instructions.length; i++) {
+
+            if (!(instructions[i] instanceof LineNumberNode line)) {
+                continue;
+            }
+
+            Frame<BasicValue> frame = frames[i];
+
+            if (frame == null) {
+                continue;
+            }
+
+            InsnList code = new InsnList();
+
+            code.add(new LdcInsnNode(
+                    owner.replace('/', '.')
+            ));
+
+            code.add(new LdcInsnNode(method.name));
+            code.add(new LdcInsnNode(line.line));
+
+            code.add(new MethodInsnNode(
+                    Opcodes.INVOKESTATIC,
+                    RECORDER,
+                    "record",
+                    "(Ljava/lang/String;Ljava/lang/String;I)V",
+                    false
+            ));
+
+            if (method.localVariables != null) {
+
+                for (LocalVariableNode local
+                        : method.localVariables) {
+
+                    int start = positions.get(local.start);
+                    int end = positions.get(local.end);
+
+                    if (i < start || i >= end) {
+                        continue;
+                    }
+
+                    if (local.name.equals("this")) {
+                        continue;
+                    }
+
+                    if (local.index >= frame.getLocals()) {
+                        continue;
+                    }
+
+                    BasicValue value =
+                            frame.getLocal(local.index);
+
+                    if (value == null
+                            || value == BasicValue.UNINITIALIZED_VALUE) {
+                        continue;
+                    }
+
+                    Type type = Type.getType(local.desc);
+
+                    if (!isCompatible(type, value)) {
+                        continue;
+                    }
+
+                    code.add(new LdcInsnNode(local.name));
+
+                    code.add(new VarInsnNode(
+                            type.getOpcode(Opcodes.ILOAD),
+                            local.index
+                    ));
+
+                    boxValue(code, type);
+
+                    code.add(new MethodInsnNode(
+                            Opcodes.INVOKESTATIC,
+                            RECORDER,
+                            "recordVariable",
+                            "(Ljava/lang/String;Ljava/lang/Object;)V",
+                            false
+                    ));
+                }
+            }
+
+            method.instructions.insert(line, code);
+        }
+    }
+
+    private boolean isCompatible(
+            Type type, BasicValue value) {
+
+        return switch (type.getSort()) {
+
+            case Type.BOOLEAN, Type.BYTE,
+                 Type.CHAR, Type.SHORT, Type.INT ->
+                    value.equals(BasicValue.INT_VALUE);
+
+            case Type.LONG ->
+                    value.equals(BasicValue.LONG_VALUE);
+
+            case Type.FLOAT ->
+                    value.equals(BasicValue.FLOAT_VALUE);
+
+            case Type.DOUBLE ->
+                    value.equals(BasicValue.DOUBLE_VALUE);
+
+            case Type.ARRAY, Type.OBJECT ->
+                    value.isReference();
+
+            default -> false;
+        };
+    }
+
+    private void boxValue(InsnList code, Type type) {
+
+        String wrapper = switch (type.getSort()) {
+
+            case Type.BOOLEAN -> "Boolean";
+            case Type.BYTE -> "Byte";
+            case Type.CHAR -> "Character";
+            case Type.SHORT -> "Short";
+            case Type.INT -> "Integer";
+            case Type.LONG -> "Long";
+            case Type.FLOAT -> "Float";
+            case Type.DOUBLE -> "Double";
+
+            default -> null;
         };
 
-        reader.accept(visitor, ClassReader.SKIP_FRAMES);
+        if (wrapper == null) {
+            return;
+        }
 
-        return writer.toByteArray();
+        String owner = "java/lang/" + wrapper;
+
+        code.add(new MethodInsnNode(
+                Opcodes.INVOKESTATIC,
+                owner,
+                "valueOf",
+                "(" + type.getDescriptor() + ")L"
+                        + owner + ";",
+                false
+        ));
     }
 }

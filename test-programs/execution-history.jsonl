@@ -1,10 +1,36 @@
 {"sequence":1,"type":"LINE","class":"Main","method":"main","line":4,"thread":"main"}
-{"sequence":2,"type":"LINE","class":"Main","method":"main","line":6,"thread":"main"}
-{"sequence":3,"type":"LINE","class":"Main","method":"main","line":7,"thread":"main"}
-{"sequence":4,"type":"LINE","class":"Main","method":"main","line":8,"thread":"main"}
-{"sequence":5,"type":"LINE","class":"Main","method":"main","line":6,"thread":"main"}
+{"sequence":2,"type":"VARIABLE","lineEvent":1,"name":"args","value":"[]","thread":"main"}
+{"sequence":3,"type":"LINE","class":"Main","method":"main","line":6,"thread":"main"}
+{"sequence":4,"type":"VARIABLE","lineEvent":3,"name":"args","value":"[]","thread":"main"}
+{"sequence":5,"type":"VARIABLE","lineEvent":3,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
 {"sequence":6,"type":"LINE","class":"Main","method":"main","line":7,"thread":"main"}
-{"sequence":7,"type":"LINE","class":"Main","method":"main","line":8,"thread":"main"}
-{"sequence":8,"type":"LINE","class":"Main","method":"main","line":6,"thread":"main"}
-{"sequence":9,"type":"LINE","class":"Main","method":"main","line":7,"thread":"main"}
-{"sequence":10,"type":"EXCEPTION","exception":"java.lang.ArithmeticException","message":"/ by zero","class":"Main","method":"main","line":7,"thread":"main"}
+{"sequence":7,"type":"VARIABLE","lineEvent":6,"name":"i","value":"0","thread":"main"}
+{"sequence":8,"type":"VARIABLE","lineEvent":6,"name":"args","value":"[]","thread":"main"}
+{"sequence":9,"type":"VARIABLE","lineEvent":6,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":10,"type":"LINE","class":"Main","method":"main","line":8,"thread":"main"}
+{"sequence":11,"type":"VARIABLE","lineEvent":10,"name":"result","value":"10","thread":"main"}
+{"sequence":12,"type":"VARIABLE","lineEvent":10,"name":"i","value":"0","thread":"main"}
+{"sequence":13,"type":"VARIABLE","lineEvent":10,"name":"args","value":"[]","thread":"main"}
+{"sequence":14,"type":"VARIABLE","lineEvent":10,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":15,"type":"LINE","class":"Main","method":"main","line":6,"thread":"main"}
+{"sequence":16,"type":"VARIABLE","lineEvent":15,"name":"i","value":"0","thread":"main"}
+{"sequence":17,"type":"VARIABLE","lineEvent":15,"name":"args","value":"[]","thread":"main"}
+{"sequence":18,"type":"VARIABLE","lineEvent":15,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":19,"type":"LINE","class":"Main","method":"main","line":7,"thread":"main"}
+{"sequence":20,"type":"VARIABLE","lineEvent":19,"name":"i","value":"1","thread":"main"}
+{"sequence":21,"type":"VARIABLE","lineEvent":19,"name":"args","value":"[]","thread":"main"}
+{"sequence":22,"type":"VARIABLE","lineEvent":19,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":23,"type":"LINE","class":"Main","method":"main","line":8,"thread":"main"}
+{"sequence":24,"type":"VARIABLE","lineEvent":23,"name":"result","value":"5","thread":"main"}
+{"sequence":25,"type":"VARIABLE","lineEvent":23,"name":"i","value":"1","thread":"main"}
+{"sequence":26,"type":"VARIABLE","lineEvent":23,"name":"args","value":"[]","thread":"main"}
+{"sequence":27,"type":"VARIABLE","lineEvent":23,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":28,"type":"LINE","class":"Main","method":"main","line":6,"thread":"main"}
+{"sequence":29,"type":"VARIABLE","lineEvent":28,"name":"i","value":"1","thread":"main"}
+{"sequence":30,"type":"VARIABLE","lineEvent":28,"name":"args","value":"[]","thread":"main"}
+{"sequence":31,"type":"VARIABLE","lineEvent":28,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":32,"type":"LINE","class":"Main","method":"main","line":7,"thread":"main"}
+{"sequence":33,"type":"VARIABLE","lineEvent":32,"name":"i","value":"2","thread":"main"}
+{"sequence":34,"type":"VARIABLE","lineEvent":32,"name":"args","value":"[]","thread":"main"}
+{"sequence":35,"type":"VARIABLE","lineEvent":32,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":36,"type":"EXCEPTION","exception":"java.lang.ArithmeticException","message":"/ by zero","class":"Main","method":"main","line":7,"thread":"main"}

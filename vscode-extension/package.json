@@ -1,8 +1,9 @@
+
 {
     "name": "inline-debugger",
     "displayName": "Inline Debugger",
     "description": "Hover-based Java execution history debugger",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "publisher": "inlinedebugger",
     "engines": {
         "vscode": "^1.85.0"
@@ -11,15 +12,50 @@
         "Debuggers"
     ],
     "activationEvents": [
-        "onLanguage:java"
+        "onLanguage:java",
+        "onCommand:inlineDebugger.run"
     ],
     "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "inlineDebugger.run",
+                "title": "Run with Inline Debugger",
+                "icon": "$(debug-alt)"
+            }
+        ],
+        "menus": {
+            "editor/title": [
+                {
+                    "command": "inlineDebugger.run",
+                    "when": "resourceLangId == java",
+                    "group": "navigation@1"
+                }
+            ],
+            "editor/context": [
+                {
+                    "command": "inlineDebugger.run",
+                    "when": "resourceLangId == java"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "Inline Debugger",
+            "properties": {
+                "inlineDebugger.agentPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Absolute path to the debugger agent JAR."
+                }
+            }
+        }
+    },
     "scripts": {
         "compile": "tsc -p ./",
         "watch": "tsc -watch -p ./"
     },
     "devDependencies": {
-        "@types/node": "^20.19.43",
+        "@types/node": "^20.0.0",
         "@types/vscode": "^1.85.0",
         "typescript": "^5.7.0"
     }
