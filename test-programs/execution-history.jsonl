@@ -1,0 +1,10 @@
+{"sequence":1,"type":"LINE","class":"Main","method":"main","line":4,"thread":"main"}
+{"sequence":2,"type":"LINE","class":"Main","method":"main","line":6,"thread":"main"}
+{"sequence":3,"type":"LINE","class":"Main","method":"main","line":7,"thread":"main"}
+{"sequence":4,"type":"LINE","class":"Main","method":"main","line":8,"thread":"main"}
+{"sequence":5,"type":"LINE","class":"Main","method":"main","line":6,"thread":"main"}
+{"sequence":6,"type":"LINE","class":"Main","method":"main","line":7,"thread":"main"}
+{"sequence":7,"type":"LINE","class":"Main","method":"main","line":8,"thread":"main"}
+{"sequence":8,"type":"LINE","class":"Main","method":"main","line":6,"thread":"main"}
+{"sequence":9,"type":"LINE","class":"Main","method":"main","line":7,"thread":"main"}
+{"sequence":10,"type":"EXCEPTION","exception":"java.lang.ArithmeticException","message":"/ by zero","class":"Main","method":"main","line":7,"thread":"main"}
