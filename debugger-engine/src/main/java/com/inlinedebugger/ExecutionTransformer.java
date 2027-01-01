@@ -6,19 +6,18 @@ import java.security.ProtectionDomain;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 import org.objectweb.asm.tree.analysis.*;
+import org.objectweb.asm.tree.analysis.Frame;
 
 public class ExecutionTransformer
         implements ClassFileTransformer {
 
     private final String targetClass;
 
-    private static final String RECORDER =
-            "com/inlinedebugger/ExecutionRecorder";
+    private static final String RECORDER = "com/inlinedebugger/ExecutionRecorder";
 
     public ExecutionTransformer(String targetClass) {
 
-        this.targetClass =
-                targetClass == null || targetClass.isBlank()
+        this.targetClass = targetClass == null || targetClass.isBlank()
                 ? "Main"
                 : targetClass.replace('.', '/');
     }
@@ -32,13 +31,37 @@ public class ExecutionTransformer
             byte[] classfileBuffer) {
 
         if (!targetClass.equals(className)) {
-            return null;
+
+            if (className == null
+                    || className.contains("/")
+                    || targetClass.contains("/")
+                    || loader != ClassLoader.getSystemClassLoader()
+                    || protectionDomain == null
+                    || protectionDomain.getCodeSource() == null) {
+                return null;
+            }
+
+            try {
+                var location = protectionDomain
+                        .getCodeSource()
+                        .getLocation();
+
+                if (location == null
+                        || !"file".equals(location.getProtocol())
+                        || !java.nio.file.Files.isSameFile(
+                                java.nio.file.Path.of(location.toURI()),
+                                java.nio.file.Path.of("."))) {
+                    return null;
+                }
+
+            } catch (Exception ignored) {
+                return null;
+            }
         }
 
         try {
 
-            ClassReader reader =
-                    new ClassReader(classfileBuffer);
+            ClassReader reader = new ClassReader(classfileBuffer);
 
             ClassNode node = new ClassNode();
 
@@ -57,8 +80,7 @@ public class ExecutionTransformer
 
             ClassWriter writer = new ClassWriter(
                     ClassWriter.COMPUTE_FRAMES
-                    | ClassWriter.COMPUTE_MAXS
-            );
+                            | ClassWriter.COMPUTE_MAXS);
 
             node.accept(writer);
 
@@ -68,8 +90,7 @@ public class ExecutionTransformer
 
             System.err.println(
                     "[InlineDebugger] Transformation failed: "
-                    + e
-            );
+                            + e);
 
             return null;
         }
@@ -79,17 +100,13 @@ public class ExecutionTransformer
             String owner,
             MethodNode method) throws AnalyzerException {
 
-        Analyzer<BasicValue> analyzer =
-                new Analyzer<>(new BasicInterpreter());
+        Analyzer<BasicValue> analyzer = new Analyzer<>(new BasicInterpreter());
 
-        Frame<BasicValue>[] frames =
-                analyzer.analyze(owner, method);
+        Frame<BasicValue>[] frames = analyzer.analyze(owner, method);
 
-        AbstractInsnNode[] instructions =
-                method.instructions.toArray();
+        AbstractInsnNode[] instructions = method.instructions.toArray();
 
-        java.util.Map<AbstractInsnNode, Integer> positions =
-                new java.util.IdentityHashMap<>();
+        java.util.Map<AbstractInsnNode, Integer> positions = new java.util.IdentityHashMap<>();
 
         for (int i = 0; i < instructions.length; i++) {
             positions.put(instructions[i], i);
@@ -110,8 +127,7 @@ public class ExecutionTransformer
             InsnList code = new InsnList();
 
             code.add(new LdcInsnNode(
-                    owner.replace('/', '.')
-            ));
+                    owner.replace('/', '.')));
 
             code.add(new LdcInsnNode(method.name));
             code.add(new LdcInsnNode(line.line));
@@ -121,13 +137,11 @@ public class ExecutionTransformer
                     RECORDER,
                     "record",
                     "(Ljava/lang/String;Ljava/lang/String;I)V",
-                    false
-            ));
+                    false));
 
             if (method.localVariables != null) {
 
-                for (LocalVariableNode local
-                        : method.localVariables) {
+                for (LocalVariableNode local : method.localVariables) {
 
                     int start = positions.get(local.start);
                     int end = positions.get(local.end);
@@ -144,8 +158,7 @@ public class ExecutionTransformer
                         continue;
                     }
 
-                    BasicValue value =
-                            frame.getLocal(local.index);
+                    BasicValue value = frame.getLocal(local.index);
 
                     if (value == null
                             || value == BasicValue.UNINITIALIZED_VALUE) {
@@ -162,8 +175,7 @@ public class ExecutionTransformer
 
                     code.add(new VarInsnNode(
                             type.getOpcode(Opcodes.ILOAD),
-                            local.index
-                    ));
+                            local.index));
 
                     boxValue(code, type);
 
@@ -172,8 +184,7 @@ public class ExecutionTransformer
                             RECORDER,
                             "recordVariable",
                             "(Ljava/lang/String;Ljava/lang/Object;)V",
-                            false
-                    ));
+                            false));
                 }
             }
 
@@ -187,20 +198,20 @@ public class ExecutionTransformer
         return switch (type.getSort()) {
 
             case Type.BOOLEAN, Type.BYTE,
-                 Type.CHAR, Type.SHORT, Type.INT ->
-                    value.equals(BasicValue.INT_VALUE);
+                    Type.CHAR, Type.SHORT, Type.INT ->
+                value.equals(BasicValue.INT_VALUE);
 
             case Type.LONG ->
-                    value.equals(BasicValue.LONG_VALUE);
+                value.equals(BasicValue.LONG_VALUE);
 
             case Type.FLOAT ->
-                    value.equals(BasicValue.FLOAT_VALUE);
+                value.equals(BasicValue.FLOAT_VALUE);
 
             case Type.DOUBLE ->
-                    value.equals(BasicValue.DOUBLE_VALUE);
+                value.equals(BasicValue.DOUBLE_VALUE);
 
             case Type.ARRAY, Type.OBJECT ->
-                    value.isReference();
+                value.isReference();
 
             default -> false;
         };
@@ -234,7 +245,6 @@ public class ExecutionTransformer
                 "valueOf",
                 "(" + type.getDescriptor() + ")L"
                         + owner + ";",
-                false
-        ));
+                false));
     }
 }

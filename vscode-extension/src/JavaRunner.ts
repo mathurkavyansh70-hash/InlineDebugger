@@ -134,7 +134,15 @@ export async function runJava(
 
         const compileCode = await execute(
             "javac",
-            ["-g", filePath],
+            [
+                "-g",
+                "-Xprefer:source",
+                "-sourcepath",
+                directory,
+                "-cp",
+                directory,
+                filePath
+            ],
             directory,
             output
         );

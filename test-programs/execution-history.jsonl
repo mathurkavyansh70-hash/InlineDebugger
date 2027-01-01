@@ -1,36 +1,64 @@
-{"sequence":1,"type":"LINE","class":"Main","method":"main","line":4,"thread":"main"}
+{"sequence":1,"type":"LINE","class":"Main","method":"main","line":3,"thread":"main"}
 {"sequence":2,"type":"VARIABLE","lineEvent":1,"name":"args","value":"[]","thread":"main"}
-{"sequence":3,"type":"LINE","class":"Main","method":"main","line":6,"thread":"main"}
+{"sequence":3,"type":"LINE","class":"Main","method":"main","line":5,"thread":"main"}
 {"sequence":4,"type":"VARIABLE","lineEvent":3,"name":"args","value":"[]","thread":"main"}
-{"sequence":5,"type":"VARIABLE","lineEvent":3,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":5,"type":"VARIABLE","lineEvent":3,"name":"numbers","value":"[10, 20, 0, 40]","thread":"main"}
 {"sequence":6,"type":"LINE","class":"Main","method":"main","line":7,"thread":"main"}
-{"sequence":7,"type":"VARIABLE","lineEvent":6,"name":"i","value":"0","thread":"main"}
-{"sequence":8,"type":"VARIABLE","lineEvent":6,"name":"args","value":"[]","thread":"main"}
-{"sequence":9,"type":"VARIABLE","lineEvent":6,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":7,"type":"VARIABLE","lineEvent":6,"name":"args","value":"[]","thread":"main"}
+{"sequence":8,"type":"VARIABLE","lineEvent":6,"name":"numbers","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":9,"type":"VARIABLE","lineEvent":6,"name":"calculator","value":"Calculator@5577140b","thread":"main"}
 {"sequence":10,"type":"LINE","class":"Main","method":"main","line":8,"thread":"main"}
-{"sequence":11,"type":"VARIABLE","lineEvent":10,"name":"result","value":"10","thread":"main"}
-{"sequence":12,"type":"VARIABLE","lineEvent":10,"name":"i","value":"0","thread":"main"}
-{"sequence":13,"type":"VARIABLE","lineEvent":10,"name":"args","value":"[]","thread":"main"}
-{"sequence":14,"type":"VARIABLE","lineEvent":10,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
-{"sequence":15,"type":"LINE","class":"Main","method":"main","line":6,"thread":"main"}
-{"sequence":16,"type":"VARIABLE","lineEvent":15,"name":"i","value":"0","thread":"main"}
-{"sequence":17,"type":"VARIABLE","lineEvent":15,"name":"args","value":"[]","thread":"main"}
-{"sequence":18,"type":"VARIABLE","lineEvent":15,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
-{"sequence":19,"type":"LINE","class":"Main","method":"main","line":7,"thread":"main"}
-{"sequence":20,"type":"VARIABLE","lineEvent":19,"name":"i","value":"1","thread":"main"}
-{"sequence":21,"type":"VARIABLE","lineEvent":19,"name":"args","value":"[]","thread":"main"}
-{"sequence":22,"type":"VARIABLE","lineEvent":19,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
-{"sequence":23,"type":"LINE","class":"Main","method":"main","line":8,"thread":"main"}
-{"sequence":24,"type":"VARIABLE","lineEvent":23,"name":"result","value":"5","thread":"main"}
-{"sequence":25,"type":"VARIABLE","lineEvent":23,"name":"i","value":"1","thread":"main"}
-{"sequence":26,"type":"VARIABLE","lineEvent":23,"name":"args","value":"[]","thread":"main"}
-{"sequence":27,"type":"VARIABLE","lineEvent":23,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
-{"sequence":28,"type":"LINE","class":"Main","method":"main","line":6,"thread":"main"}
-{"sequence":29,"type":"VARIABLE","lineEvent":28,"name":"i","value":"1","thread":"main"}
+{"sequence":11,"type":"VARIABLE","lineEvent":10,"name":"i","value":"0","thread":"main"}
+{"sequence":12,"type":"VARIABLE","lineEvent":10,"name":"args","value":"[]","thread":"main"}
+{"sequence":13,"type":"VARIABLE","lineEvent":10,"name":"numbers","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":14,"type":"VARIABLE","lineEvent":10,"name":"calculator","value":"Calculator@5577140b","thread":"main"}
+{"sequence":15,"type":"LINE","class":"Calculator","method":"divide","line":4,"thread":"main"}
+{"sequence":16,"type":"VARIABLE","lineEvent":15,"name":"a","value":"100","thread":"main"}
+{"sequence":17,"type":"VARIABLE","lineEvent":15,"name":"b","value":"10","thread":"main"}
+{"sequence":18,"type":"LINE","class":"Calculator","method":"divide","line":5,"thread":"main"}
+{"sequence":19,"type":"VARIABLE","lineEvent":18,"name":"a","value":"100","thread":"main"}
+{"sequence":20,"type":"VARIABLE","lineEvent":18,"name":"b","value":"10","thread":"main"}
+{"sequence":21,"type":"VARIABLE","lineEvent":18,"name":"result","value":"11","thread":"main"}
+{"sequence":22,"type":"LINE","class":"Main","method":"main","line":9,"thread":"main"}
+{"sequence":23,"type":"VARIABLE","lineEvent":22,"name":"result","value":"11","thread":"main"}
+{"sequence":24,"type":"VARIABLE","lineEvent":22,"name":"i","value":"0","thread":"main"}
+{"sequence":25,"type":"VARIABLE","lineEvent":22,"name":"args","value":"[]","thread":"main"}
+{"sequence":26,"type":"VARIABLE","lineEvent":22,"name":"numbers","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":27,"type":"VARIABLE","lineEvent":22,"name":"calculator","value":"Calculator@5577140b","thread":"main"}
+{"sequence":28,"type":"LINE","class":"Main","method":"main","line":7,"thread":"main"}
+{"sequence":29,"type":"VARIABLE","lineEvent":28,"name":"i","value":"0","thread":"main"}
 {"sequence":30,"type":"VARIABLE","lineEvent":28,"name":"args","value":"[]","thread":"main"}
-{"sequence":31,"type":"VARIABLE","lineEvent":28,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
-{"sequence":32,"type":"LINE","class":"Main","method":"main","line":7,"thread":"main"}
-{"sequence":33,"type":"VARIABLE","lineEvent":32,"name":"i","value":"2","thread":"main"}
-{"sequence":34,"type":"VARIABLE","lineEvent":32,"name":"args","value":"[]","thread":"main"}
-{"sequence":35,"type":"VARIABLE","lineEvent":32,"name":"arr","value":"[10, 20, 0, 40]","thread":"main"}
-{"sequence":36,"type":"EXCEPTION","exception":"java.lang.ArithmeticException","message":"/ by zero","class":"Main","method":"main","line":7,"thread":"main"}
+{"sequence":31,"type":"VARIABLE","lineEvent":28,"name":"numbers","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":32,"type":"VARIABLE","lineEvent":28,"name":"calculator","value":"Calculator@5577140b","thread":"main"}
+{"sequence":33,"type":"LINE","class":"Main","method":"main","line":8,"thread":"main"}
+{"sequence":34,"type":"VARIABLE","lineEvent":33,"name":"i","value":"1","thread":"main"}
+{"sequence":35,"type":"VARIABLE","lineEvent":33,"name":"args","value":"[]","thread":"main"}
+{"sequence":36,"type":"VARIABLE","lineEvent":33,"name":"numbers","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":37,"type":"VARIABLE","lineEvent":33,"name":"calculator","value":"Calculator@5577140b","thread":"main"}
+{"sequence":38,"type":"LINE","class":"Calculator","method":"divide","line":4,"thread":"main"}
+{"sequence":39,"type":"VARIABLE","lineEvent":38,"name":"a","value":"100","thread":"main"}
+{"sequence":40,"type":"VARIABLE","lineEvent":38,"name":"b","value":"20","thread":"main"}
+{"sequence":41,"type":"LINE","class":"Calculator","method":"divide","line":5,"thread":"main"}
+{"sequence":42,"type":"VARIABLE","lineEvent":41,"name":"a","value":"100","thread":"main"}
+{"sequence":43,"type":"VARIABLE","lineEvent":41,"name":"b","value":"20","thread":"main"}
+{"sequence":44,"type":"VARIABLE","lineEvent":41,"name":"result","value":"6","thread":"main"}
+{"sequence":45,"type":"LINE","class":"Main","method":"main","line":9,"thread":"main"}
+{"sequence":46,"type":"VARIABLE","lineEvent":45,"name":"result","value":"6","thread":"main"}
+{"sequence":47,"type":"VARIABLE","lineEvent":45,"name":"i","value":"1","thread":"main"}
+{"sequence":48,"type":"VARIABLE","lineEvent":45,"name":"args","value":"[]","thread":"main"}
+{"sequence":49,"type":"VARIABLE","lineEvent":45,"name":"numbers","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":50,"type":"VARIABLE","lineEvent":45,"name":"calculator","value":"Calculator@5577140b","thread":"main"}
+{"sequence":51,"type":"LINE","class":"Main","method":"main","line":7,"thread":"main"}
+{"sequence":52,"type":"VARIABLE","lineEvent":51,"name":"i","value":"1","thread":"main"}
+{"sequence":53,"type":"VARIABLE","lineEvent":51,"name":"args","value":"[]","thread":"main"}
+{"sequence":54,"type":"VARIABLE","lineEvent":51,"name":"numbers","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":55,"type":"VARIABLE","lineEvent":51,"name":"calculator","value":"Calculator@5577140b","thread":"main"}
+{"sequence":56,"type":"LINE","class":"Main","method":"main","line":8,"thread":"main"}
+{"sequence":57,"type":"VARIABLE","lineEvent":56,"name":"i","value":"2","thread":"main"}
+{"sequence":58,"type":"VARIABLE","lineEvent":56,"name":"args","value":"[]","thread":"main"}
+{"sequence":59,"type":"VARIABLE","lineEvent":56,"name":"numbers","value":"[10, 20, 0, 40]","thread":"main"}
+{"sequence":60,"type":"VARIABLE","lineEvent":56,"name":"calculator","value":"Calculator@5577140b","thread":"main"}
+{"sequence":61,"type":"LINE","class":"Calculator","method":"divide","line":4,"thread":"main"}
+{"sequence":62,"type":"VARIABLE","lineEvent":61,"name":"a","value":"100","thread":"main"}
+{"sequence":63,"type":"VARIABLE","lineEvent":61,"name":"b","value":"0","thread":"main"}
+{"sequence":64,"type":"EXCEPTION","exception":"java.lang.ArithmeticException","message":"/ by zero","class":"Calculator","method":"divide","line":4,"thread":"main"}
